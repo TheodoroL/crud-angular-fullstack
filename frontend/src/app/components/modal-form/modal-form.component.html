@@ -1,0 +1,48 @@
+<app-button title="Editar" typeBtn="btn-warning" (click)="abrirModal(modal)"></app-button>
+
+<dialog #modal class="modal-dialog">
+    <!-- Modal Header -->
+    <div class="modal-header">
+        <h3 class="modal-title">Editar Tarefa</h3>
+        <button type="button" class="close-btn" (click)="fecharModal(modal)" aria-label="Fechar modal">
+            ✕
+        </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+        <form [formGroup]="formData" (ngSubmit)="formSubmit()" class="modal-form">
+            <div class="form-group">
+                <label class="form-label" for="modalTitle">Título da Tarefa</label>
+                <input type="text" id="modalTitle" formControlName="title" name="title"
+                    placeholder="Digite o título da tarefa..." class="form-input"
+                    [class.error]="formData.get('title')?.invalid && formData.get('title')?.touched">
+                @if(formData.get('title')?.invalid && formData.get('title')?.touched) {
+                <div class="error-message">
+                    O título é obrigatório
+                </div>
+                }
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="modalDescription">Descrição</label>
+                <textarea id="modalDescription" formControlName="description" name="description"
+                    placeholder="Digite a descrição da tarefa..." class="form-textarea"
+                    [class.error]="formData.get('description')?.invalid && formData.get('description')?.touched"></textarea>
+                @if(formData.get('description')?.invalid && formData.get('description')?.touched) {
+                <div class="error-message">
+                    A descrição é obrigatória
+                </div>
+                }
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <app-button title="Cancelar" typeBtn="btn-secondary" type="button"
+                    (click)="fecharModal(modal)"></app-button>
+                <app-button title="Atualizar Tarefa" typeBtn="btn-success" type="submit"
+                    [disabled]="formData.invalid"></app-button>
+            </div>
+        </form>
+    </div>
+</dialog>

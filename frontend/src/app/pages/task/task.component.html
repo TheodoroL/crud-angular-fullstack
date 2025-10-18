@@ -1,0 +1,113 @@
+<article>
+    <div class="container">
+        <div class="nav-header">
+            <a [routerLink]="['/']" class="back-link">
+                ← Voltar para Home
+            </a>
+            <div class="breadcrumb">
+                Detalhes da Tarefa
+            </div>
+        </div>
+
+        @if(!task) {
+        <!-- Task Not Found -->
+        <div class="error-container">
+            <div class="error-icon">⚠️</div>
+            <h1 class="error-title">Tarefa não encontrada!</h1>
+            <p class="error-message">
+                A tarefa que você está procurando não existe ou foi removida do sistema.
+            </p>
+            <div class="error-actions">
+                <a [routerLink]="['/']" class="back-link">
+                    🏠 Ir para Home
+                </a>
+            </div>
+        </div>
+        } @else {
+        <!-- Task Details -->
+        <div class="task-container">
+            <!-- Task Header -->
+            <div class="task-header" [class.completed]="task.isCompleted">
+                <div class="header-content">
+                    <div>
+                        <h1 class="task-title" [class.completed]="task.isCompleted">
+                            {{ task.title }}
+                        </h1>
+                        <span class="task-status" [class]="task.isCompleted ? 'status-completed' : 'status-pending'">
+                            <span class="status-icon">{{ task.isCompleted ? '✅' : '⏰' }}</span>
+                            {{ task.isCompleted ? 'Concluída' : 'Pendente' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Body -->
+            <div class="task-body">
+                <!-- Description Section -->
+                <h2 class="section-title">
+                    📝 Descrição
+                </h2>
+                <div class="task-description" [class.completed]="task.isCompleted" [class.empty]="!task.description">
+                    {{ task.description || 'Nenhuma descrição fornecida para esta tarefa.' }}
+                </div>
+
+                <!-- Task Information -->
+                <div class="task-info">
+                    <h3 class="section-title">
+                        ℹ️ Informações da Tarefa
+                    </h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">🔖</div>
+                            <div class="info-content">
+                                <h4>ID da Tarefa</h4>
+                                <p>{{ task.id }}</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📊</div>
+                            <div class="info-content">
+                                <h4>Status Atual</h4>
+                                <p>{{ task.isCompleted ? 'Tarefa Concluída' : 'Aguardando Conclusão' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Actions -->
+            <div class="task-actions">
+                <h3 class="actions-title">
+                    ⚡ Ações Disponíveis
+                </h3>
+                <div class="actions-grid">
+                    <app-modal-form [taskId]="task.id"></app-modal-form>
+
+                    <app-button [title]="task.isCompleted ? 'Marcar como Pendente' : 'Marcar como Concluída'"
+                        [typeBtn]="task.isCompleted ? 'btn-warning' : 'btn-success'" [loading]="isUpdatingStatus"
+                        [disabled]="isOperationInProgress" (click)="atualizarStatusTask()"></app-button>
+
+                    <app-button title="Deletar Tarefa" typeBtn="btn-error" [loading]="isDeleting"
+                        [disabled]="isOperationInProgress" (click)="deletarTask()"></app-button>
+                </div>
+
+                <!-- Loading Indicator -->
+                @if(isOperationInProgress) {
+                <div class="operation-status">
+                    @if(isUpdatingStatus) {
+                    <p class="status-message">
+                        🔄 Atualizando status da tarefa...
+                    </p>
+                    }
+                    @if(isDeleting) {
+                    <p class="status-message">
+                        🗑️ Deletando tarefa...
+                    </p>
+                    }
+                </div>
+                }
+            </div>
+        </div>
+        }
+    </div>
+</article>

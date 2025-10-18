@@ -1,0 +1,64 @@
+<main>
+    <!-- Header -->
+    <div class="page-header">
+        <h1 class="page-title">Gerenciador de Tarefas</h1>
+        <p class="page-subtitle">Organize suas tarefas de forma eficiente</p>
+    </div>
+
+    <!-- Form Section -->
+    <div class="container">
+        <div class="form-container">
+            <h2 class="form-title">Adicionar Nova Tarefa</h2>
+            <form [formGroup]="formTask" (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                    <label class="form-label" for="title">Título da Tarefa</label>
+                    <input type="text" id="title" formControlName="title" name="title"
+                        placeholder="Digite o título da tarefa..." class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="description">Descrição</label>
+                    <input type="text" id="description" formControlName="description" name="description"
+                        placeholder="Digite a descrição da tarefa..." class="form-input">
+                </div>
+                <button type="submit" class="submit-btn">Adicionar Tarefa</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tasks Section -->
+    <section class="tasks-section">
+        <h2 class="section-title">Minhas Tarefas</h2>
+
+        @if(listTasks.length === 0) {
+        <div class="empty-state">
+            <div class="empty-icon">📝</div>
+            <h2>Nenhuma tarefa cadastrada</h2>
+            <p>Comece adicionando sua primeira tarefa acima!</p>
+        </div>
+        }
+        <ul>
+            @for(task of listTasks; track task.id) {
+            <li [class.completed]="task.isCompleted">
+                <div class="task-header">
+                    <div>
+                        <h3 class="task-title">{{task.title}}</h3>
+                        <span class="task-status" [class]="task.isCompleted ? 'status-completed' : 'status-pending'">
+                            {{ task.isCompleted ? 'Concluída' : 'Pendente' }}
+                        </span>
+                    </div>
+                </div>
+                <p class="task-description">{{task.description}}</p>
+
+                <div class="task-actions">
+                    <app-modal-form [taskId]="task.id"></app-modal-form>
+                    <app-button title="Deletar" typeBtn="btn-error" (click)="deletarTask(task.id)"></app-button>
+                    <app-button title="Atualizar Status" (click)="atualizarStatusTask(task.id)"></app-button>
+                    <a [routerLink]="['/task', task.id]" class="task-link">
+                        🔗 Ver Detalhes
+                    </a>
+                </div>
+            </li>
+            }
+        </ul>
+    </section>
+</main>

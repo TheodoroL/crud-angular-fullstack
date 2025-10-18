@@ -1,0 +1,29 @@
+###
+GET http://localhost:8080/tasks
+###
+GET http://localhost:8080/tasks/76179286-b356-4df8-a450-ff63710b2d88
+###
+PATCH  http://localhost:8080/tasks/76179286-b356-4df8-a450-ff63710b2d88
+
+
+###
+POST http://localhost:8080/tasks
+Content-Type: application/json
+
+{
+  "title": "Nova Tarefa 2",
+    "description": "Descrição da nova tarefa"
+}
+
+###
+PUT http://localhost:8080/tasks/76179286-b356-4df8-a450-ff63710b2d88
+Content-Type: application/json
+
+{
+  "title": "Tarefa Atualizada",
+  "description": "Descrição atualizada da tarefa"
+}
+
+
+###
+DELETE http://localhost:8080/tasks/b2960b38-4b87-4a1e-92ed-08f7032daaae
